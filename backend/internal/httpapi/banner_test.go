@@ -31,6 +31,11 @@ func TestNotificationBanners(t *testing.T) {
 	_, j, _ := volk.do("POST", "/api/join", map[string]any{"pin": "123456", "code": o["invite"].(map[string]any)["code"]})
 	volk.token = j["token"].(string)
 
+	// The wishlist is parked; its banner is pinned for the day it comes back.
+	unpark(t, "buys")
+	srv.demoLocked = false
+	switchOn(t, steward, "buys")
+
 	// The steward's phones listen, one in each language.
 	for _, l := range []string{"sl", "en"} {
 		code, _, _ := steward.do("POST", "/api/push/subscribe", map[string]any{

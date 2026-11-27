@@ -57,9 +57,11 @@ func mintKey(t *testing.T, c *client, label string) (string, string) {
 // creates an event, and the phone sees it with the house's own yes on it.
 func TestMCPFlow(t *testing.T) {
 	srv, _, steward, volk := newVillage(t)
-	// Every switch on, so the list below is the whole table.
+	// Every switch on but a parked one, which no steward can flip.
 	for _, f := range Features {
-		switchOn(t, steward, f.Key)
+		if !f.Parked {
+			switchOn(t, steward, f.Key)
+		}
 	}
 	key, _ := mintKey(t, volk, "Claude on a laptop")
 
@@ -238,7 +240,8 @@ func TestMCPFence(t *testing.T) {
 func TestMCPSurface(t *testing.T) {
 	srv, _, steward, volk := newVillage(t)
 	key, _ := mintKey(t, volk, "agent")
-	// Every switch on, so every tool in the table is reachable.
+	// Every switch on, a parked one too, so every tool in the table is reachable.
+	unpark(t, "buys")
 	for _, f := range Features {
 		switchOn(t, steward, f.Key)
 	}

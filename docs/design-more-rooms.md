@@ -199,7 +199,12 @@ take the whole tile row down), a thread per due, a push.
 
 ### The Market's wishlist
 
-Built 2026-11-15, the Market's fourth tab, no switch (`032_buys.sql`, `033_buys_no_price.sql`,
+**Parked 2026-11-27** (owner: "park this feature for now"): the `buys`
+switch is `Parked` in `features.go`, off in every village and offered to no
+steward; the code, the tests and the rows wait. What follows is the room as
+built.
+
+Built 2026-11-15 as the Market's fourth tab, on in every village with no steward switch, until it was parked (`032_buys.sql`, `033_buys_no_price.sql`,
 `buys.go`, `rooms/Market.tsx`). **The villager job: "can somebody put this
 in their Amazon cart for me"** — the owner kept doing it by hand for
 neighbours, and the ask, who did it and who still owes him for what lived in

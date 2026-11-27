@@ -16,6 +16,10 @@ type Feature struct {
 	Default bool
 	// Kind is the push kind the feature owns, "" for none.
 	Kind string
+	// Parked: built and set aside by the owner. Off in every village, never
+	// listed to a steward, refused to a PUT — the code waits, nothing shows.
+	// Unparking is deleting the flag, and the switch is an ordinary one.
+	Parked bool
 }
 
 // Features in the order the steward's settings page lists them. A new
@@ -29,6 +33,8 @@ var Features = []Feature{
 	{Key: "camp", Default: false, Kind: "camp"},
 	{Key: "dues", Default: false},
 	{Key: "roster", Default: false},
+	// The Market's wishlist (buys.go), parked by the owner 2026-11-27.
+	{Key: "buys", Kind: "buys", Parked: true},
 }
 
 func featureByKey(key string) (Feature, bool) {
@@ -44,7 +50,7 @@ func featureByKey(key string) (Feature, bool) {
 // when one exists, else the default. An unknown key is off.
 func (s *Server) feature(ctx context.Context, key string) bool {
 	f, ok := featureByKey(key)
-	if !ok {
+	if !ok || f.Parked {
 		return false
 	}
 	row, err := s.st.One(ctx, `SELECT enabled FROM features WHERE key=?`, key)
@@ -115,6 +121,9 @@ func (s *Server) listFeatures(w http.ResponseWriter, r *http.Request) {
 	}
 	out := []map[string]any{}
 	for _, f := range Features {
+		if f.Parked {
+			continue
+		}
 		on := f.Default
 		item := map[string]any{"key": f.Key, "default": f.Default}
 		if row, ok := set[f.Key]; ok {
@@ -138,7 +147,7 @@ func (s *Server) putFeature(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	key := r.PathValue("key")
-	if _, ok := featureByKey(key); !ok {
+	if f, ok := featureByKey(key); !ok || f.Parked {
 		writeErr(w, 404, "no such switch")
 		return
 	}

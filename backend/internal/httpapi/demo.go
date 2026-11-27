@@ -449,7 +449,7 @@ func seedDemo(ctx context.Context, tx *store.Store, now time.Time) (map[string]i
 		}
 	}
 	for _, f := range Features {
-		if f.Default {
+		if f.Default || f.Parked {
 			continue
 		}
 		if _, err := tx.Exec(ctx, `INSERT INTO features(key, enabled, set_by, set_at) VALUES (?, 1, ?, ?)`, f.Key, steward, past(-365, "21:00")); err != nil {

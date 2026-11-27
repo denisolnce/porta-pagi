@@ -15,7 +15,13 @@ import (
 func TestFeatures(t *testing.T) {
 	srv, _, steward, house := newVillage(t)
 	code, _, list := house.do("GET", "/api/features", nil)
-	if code != 200 || len(list) != len(Features) {
+	offered := 0
+	for _, f := range Features {
+		if !f.Parked {
+			offered++
+		}
+	}
+	if code != 200 || len(list) != offered {
 		t.Fatalf("list: %d %v", code, list)
 	}
 	for _, f := range list {
@@ -51,6 +57,53 @@ func switchOn(t *testing.T, steward *client, key string) {
 	t.Helper()
 	code, _, _ := steward.do("PUT", "/api/features/"+key, map[string]any{"on": true})
 	steward.must(200, code, "switch "+key+" on")
+}
+
+// unpark lifts a parked switch for one test, so a parked room's own tests
+// still run against its code; the switch is then off, as any other.
+func unpark(t *testing.T, key string) {
+	t.Helper()
+	for i := range Features {
+		if Features[i].Key == key && Features[i].Parked {
+			Features[i].Parked = false
+			t.Cleanup(func() { Features[i].Parked = true })
+		}
+	}
+}
+
+// TestParkedSwitch: the Market's wishlist is parked — absent in every
+// village, its routes 404, its tools and its push kind gone — and no steward
+// is offered the switch or can flip it, a row in the table included.
+func TestParkedSwitch(t *testing.T) {
+	srv, _, steward, volk := newVillage(t)
+	if code, _, _ := steward.do("PUT", "/api/features/buys", map[string]any{"on": true}); code != 404 {
+		t.Fatalf("a parked switch flipped: %d", code)
+	}
+	srv.st.Exec(t.Context(), `INSERT INTO features(key, enabled) VALUES ('buys', 1)`)
+	_, _, list := steward.do("GET", "/api/features", nil)
+	for _, f := range list {
+		if f["key"] == "buys" {
+			t.Fatalf("a parked switch listed: %v", f)
+		}
+	}
+	for _, rt := range []struct{ method, path string }{
+		{"GET", "/api/buys"}, {"POST", "/api/buys"}, {"PUT", "/api/buys/1"}, {"DELETE", "/api/buys/1"},
+	} {
+		if code, _, _ := volk.do(rt.method, rt.path, map[string]any{"text": "x"}); code != 404 {
+			t.Fatalf("%s %s parked: %d", rt.method, rt.path, code)
+		}
+	}
+	_, obj, _ := volk.do("GET", "/api/me/prefs", nil)
+	if strings.Contains(fmt.Sprint(obj["kinds"]), "buys") {
+		t.Fatalf("prefs offer a parked kind: %v", obj["kinds"])
+	}
+	key, _ := mintKey(t, volk, "agent")
+	_, out := rpc(t, srv, key, "tools/list", nil)
+	for _, x := range out["result"].(map[string]any)["tools"].([]any) {
+		if n := x.(map[string]any)["name"].(string); strings.HasSuffix(n, "_buys") || strings.HasSuffix(n, "_buy") {
+			t.Fatalf("%s listed while parked", n)
+		}
+	}
 }
 
 // TestCampSwitch: in a new village the campground is absent — its routes are

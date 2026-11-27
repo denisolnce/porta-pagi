@@ -113,8 +113,8 @@ export function Project({ me, houses: allHouses }: { me: Me; houses: { id: numbe
             <div className="row">
               <label>{t("Title")}<input value={ef.title} onChange={(e) => setEf({ ...ef, title: e.target.value })} required maxLength={120} autoFocus /></label>
               <label>{t("Due")}<DatePicker value={ef.due_at} onChange={(v) => setEf({ ...ef, due_at: v })} placeholder={t("no due date")} /></label>
-              <label>{t("Notes")}<input value={ef.notes} onChange={(e) => setEf({ ...ef, notes: e.target.value })} maxLength={300} /></label>
             </div>
+            <label>{t("Notes")}<textarea value={ef.notes} onChange={(e) => setEf({ ...ef, notes: e.target.value })} maxLength={2000} /></label>
             <div className="submit"><button type="button" className="ghost" onClick={() => setEditTask(null)}>✕</button><button className="primary" type="submit">{t("Save")}</button></div>
           </form>
         ) : (<>
@@ -186,8 +186,8 @@ export function Project({ me, houses: allHouses }: { me: Me; houses: { id: numbe
             <div className="row">
               <label>{t("Title")}<input value={tf.title} onChange={(e) => setTf({ ...tf, title: e.target.value })} required maxLength={120} /></label>
               <label>{t("Due")}<DatePicker value={tf.due_at} onChange={(v) => setTf({ ...tf, due_at: v })} placeholder={t("no due date")} /></label>
-              <label>{t("Notes")}<input value={tf.notes} onChange={(e) => setTf({ ...tf, notes: e.target.value })} maxLength={300} /></label>
             </div>
+            <label>{t("Notes")}<textarea value={tf.notes} onChange={(e) => setTf({ ...tf, notes: e.target.value })} maxLength={2000} /></label>
             <div className="submit"><button className="primary" type="submit">{t("Save")}</button></div>
           </form>
         )}

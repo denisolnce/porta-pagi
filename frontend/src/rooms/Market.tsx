@@ -5,6 +5,7 @@ import { useT } from "../i18n";
 import { Crest, Empty, When, canEdit, useList } from "./shared";
 import { DatePicker } from "../DatePicker";
 import { LinkLine, Linkify, Share, madeOf, useLanding } from "../links";
+import { useFeature } from "../features";
 
 // A run is a trip or an order: one house, a cut-off, the needs that join it.
 // Only the words differ — a trip drives to a place and leaves, an order is
@@ -26,10 +27,12 @@ const shortLink = (link: string) => {
 export function Market({ me, houses }: { me: Me; houses: House[] }) {
   const { t } = useT();
   const [params] = useSearchParams();
-  const [tab, setTab] = useState<"needs" | "offers" | "runs" | "buys">(params.get("at") === "buys" ? "buys" : "needs");
-  // A buy-for-me push links to ?at=buys, also when the room is already open.
-  useEffect(() => { if (params.get("at") === "buys") setTab("buys"); }, [params]);
-  const needs = useList("/needs"), offers = useList("/offers"), runs = useList("/runs"), buys = useList("/buys");
+  // The wishlist is parked (features.go): off everywhere, its tab undrawn.
+  const buysOn = useFeature("buys");
+  const [tab, setTab] = useState<"needs" | "offers" | "runs" | "buys">(buysOn && params.get("at") === "buys" ? "buys" : "needs");
+  // A wishlist push links to ?at=buys, also when the room is already open.
+  useEffect(() => { if (buysOn && params.get("at") === "buys") setTab("buys"); }, [params, buysOn]);
+  const needs = useList("/needs"), offers = useList("/offers"), runs = useList("/runs"), buys = useList(buysOn ? "/buys" : null);
   const [buy, setBuy] = useState("");
   const [text, setText] = useState("");
   const [tag, setTag] = useState("giveaway");
@@ -120,7 +123,7 @@ export function Market({ me, houses }: { me: Me; houses: House[] }) {
         <button className={tab === "needs" ? "active" : ""} onClick={() => setTab("needs")}>🛒 {t("Needs")} ({needs.items.filter((x) => x.state === "open").length})</button>
         <button className={tab === "offers" ? "active" : ""} onClick={() => setTab("offers")}>🎁 {t("Give-aways")} ({offers.items.filter((x) => x.state === "open").length})</button>
         <button className={tab === "runs" ? "active" : ""} onClick={() => setTab("runs")}>🚗 {t("Runs & orders")} ({runs.items.length})</button>
-        <button className={tab === "buys" ? "active" : ""} onClick={() => setTab("buys")}>🛍 {t("Wishlist")} ({asks.length})</button>
+        {buysOn && <button className={tab === "buys" ? "active" : ""} onClick={() => setTab("buys")}>🛍 {t("Wishlist")} ({asks.length})</button>}
       </div>
       <form className="inline" onSubmit={submit}>
         {tab === "needs" && (<>

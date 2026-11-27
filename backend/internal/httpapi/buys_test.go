@@ -12,6 +12,8 @@ import (
 // set by the buyer only, kept past the month's window while unpaid.
 func TestBuys(t *testing.T) {
 	srv, fake, steward, volk := newVillage(t)
+	unpark(t, "buys")
+	switchOn(t, steward, "buys")
 	_, o, _ := steward.do("POST", "/api/houses", map[string]any{"name": "Breza"})
 	breza := &client{t: t, h: volk.h}
 	_, j, _ := breza.do("POST", "/api/join", map[string]any{"pin": "654321", "code": o["invite"].(map[string]any)["code"]})

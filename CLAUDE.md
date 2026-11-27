@@ -150,6 +150,12 @@ picker fixed"), no backticks: the Telegram deploy ping prints it.
   ask 2026-10-08, "maybe some villages wont need them"), `camp` (the
   Campground; on for a village that existed before switches, migration
   `025`), `dues` (a dues ledger) and `roster` (a duty roster with counts).
+  **A switch may be parked** (`Parked` in `features.go`): a room built and set
+  aside by the owner, off in every village, never listed on the settings page,
+  refused to a PUT and skipped by the demo's seed — the code and its tests
+  wait, its rows stay. Unparking is deleting the flag. Parked today: `buys`,
+  the Market's wishlist (owner, 2026-11-27: "park this feature for now",
+  without a switch a steward could flip).
   **`celestial` is the first switch on by default for every village**, so it
   heads the settings list: a steward reads what the village has before the
   rooms it could add. It is no room, so it has no `ROOMS` entry: off, the
@@ -607,8 +613,10 @@ picker fixed"), no backticks: the Telegram deploy ping prints it.
   total never drops under money already in the box; a house that has paid
   cannot be dropped from a due until it is marked unpaid. `list_dues` and
   `mark_due` are its agent tools, gone with the switch.
-- **The Market's wishlist: who still owes is the buyer's alone**
-  (owner's decision 2026-11-15, the Market's fourth tab, no switch; `buys.go`,
+- **The Market's wishlist: who still owes is the buyer's alone** — **parked
+  since 2026-11-27** (§ Switches): no village sees it, and what follows is
+  how it works the day it is unparked
+  (owner's decision 2026-11-15, the Market's fourth tab; `buys.go`,
   design and options refused in `docs/design-more-rooms.md` § The Market's
   wishlist; `buys` in the code). A
   house asks the village to buy a thing for it in **one field, a few words or
@@ -626,7 +634,8 @@ picker fixed"), no backticks: the Telegram deploy ping prints it.
   told; the same for a house with no phone subscribed or the kind muted. The
   push's tap opens the open asks, where the bought one is gone. Put to the
   owner 2026-11-15, with the fix offered: the asker's own bought ask, "bought
-  by ‹house›", on its page. **Whether it was paid back is the buyer's own
+  by ‹house›", on its page; he parked the room instead, so it waits for the
+  unparking (`docs/later.md`). **Whether it was paid back is the buyer's own
   note** (`repaid_at`): only the buyer is sent it, only the buyer sets it, a
   steward included, the export leaves it out, and it carries no amount and is
   never summed, pushed or counted on Home. This is the one who-owes-whom the portal
@@ -1084,7 +1093,8 @@ picker fixed"), no backticks: the Telegram deploy ping prints it.
   online shop a whole country orders from: an order run orders from
   Amazon.es and the wishlist links to its search pages, because the room is
   built around that link and a link must open something (the owner's ask
-  for the wishlist, 2026-11-15). The words are
+  for the wishlist, 2026-11-15). While the wishlist is parked its asks
+  are seeded and wait hidden: the demo draws no wishlist tab. The words are
   the writing job: **a bilingual village, the way one in the Alentejo is** —
   six Portuguese houses writing pt-PT (one never in English), a Scottish, a
   German and a French house writing English, and a mixed Dutch-Portuguese

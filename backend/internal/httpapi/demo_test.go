@@ -73,9 +73,9 @@ func TestDemoSeed(t *testing.T) {
 	if row, _ := st.One(t.Context(), `SELECT min(starts_at) AS a, max(starts_at) AS b FROM events WHERE kind != 'birthday'`); row == nil || row["a"].(string) > "2026-09-23" || row["b"].(string) < "2026-09-24" || !strings.Contains(row["a"].(string), "T") {
 		t.Fatalf("events are not spread around the seed's day: %v", row)
 	}
-	// Every switch is on in the demo: it shows every room.
+	// Every switch is on in the demo, but a parked one: it shows every room.
 	for _, f := range Features {
-		if !srv.feature(t.Context(), f.Key) {
+		if !f.Parked && !srv.feature(t.Context(), f.Key) {
 			t.Errorf("the demo seeded with %s switched off", f.Key)
 		}
 	}
@@ -84,7 +84,7 @@ func TestDemoSeed(t *testing.T) {
 	// which nobody flipped and which has no row.
 	off := 0
 	for _, f := range Features {
-		if !f.Default {
+		if !f.Default && !f.Parked {
 			off++
 		}
 	}

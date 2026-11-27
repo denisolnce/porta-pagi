@@ -144,7 +144,7 @@ The last three, `list_buys`, `create_buy`, `update_buy` (2026-11-15), are the
 Market's wishlist; `list_buys` hands a key its own house's paid-back note
 and nobody else's, as the page does.
 A tool of a room behind a switch carries its `Feature` (the campground's
-three carry `camp`, the roster's three `roster`, the ledger's two `dues`): while the switch is off the tool is neither listed nor
+three carry `camp`, the roster's three `roster`, the ledger's two `dues`, the Market wishlist's three `buys`, a switch parked in every village): while the switch is off the tool is neither listed nor
 callable, as absent as the room's routes, and the count is of the table, not
 of what one village sees.
 
