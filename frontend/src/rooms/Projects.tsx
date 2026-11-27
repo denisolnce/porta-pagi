@@ -6,7 +6,7 @@ import { EventCard } from "./EventCard";
 import { Crest, Empty, When, ahead, canEdit, isOver, useList } from "./shared";
 import { DatePicker } from "../DatePicker";
 import { photoURL, uploadPhoto } from "../photo";
-import { LinkLine, Share, madeOf } from "../links";
+import { LinkLine, Linkify, Share, madeOf } from "../links";
 
 // Projects: a long job split into tasks. A task is taken, never handed to a
 // house. Done is a state that stays visible. "3 of 5" is a project's progress,
@@ -123,7 +123,7 @@ export function Project({ me, houses: allHouses }: { me: Me; houses: { id: numbe
           {x.assigned_to ? <span className="tag taken">{x.assigned_crest} {x.assigned_name}</span> : x.state === "open" ? <span className="tag open">{t("free to take")}</span> : null}
           {x.due_at && <span className="when">{t("by")} <When iso={x.due_at} /></span>}
         </div>
-        {(x.notes || x.closing_note) && <div className="body small">{x.notes}{x.closing_note && <div>📝 {x.closing_note}</div>}</div>}
+        {(x.notes || x.closing_note) && <div className="body small">{x.notes && <Linkify text={x.notes} />}{x.closing_note && <div>📝 <Linkify text={x.closing_note} /></div>}</div>}
         </>)}
         {closing === x.id && (
           <div style={{ display: "flex", gap: ".4rem", margin: ".3rem 0" }}>
