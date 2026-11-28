@@ -138,7 +138,8 @@ export function Share({ kind, id, made, day }: { kind: string; id: number; made:
   return <button className="ghost" onClick={share}>🔗 {copied ? t("Link copied") : t("Share")}</button>;
 }
 
-// Linkify: a post, a comment, an ask or a task note is plain text, and no page makes a link out of
+// Linkify: a post, a comment, an ask, and a task's, a project's or an
+// event's notes are plain text, and no page makes a link out of
 // text by itself. Only http and https runs become links. A link into this
 // portal opens inside the app, in this tab; any other opens beside it, and
 // noreferrer keeps the portal's address out of the request.

@@ -178,7 +178,7 @@ export function Project({ me, houses: allHouses }: { me: Me; houses: { id: numbe
             </>}
           </span>
         </h2>
-        {p.notes && <p>{p.notes}</p>}
+        {p.notes && <p className="project-notes"><Linkify text={p.notes} /></p>}
         </>)}
         <h3 style={{ display: "flex", alignItems: "center", gap: ".6rem" }}>{t("Tasks")} <span className="small">{doneTasks.length} / {tasks.length}</span> <button className="lesser" onClick={() => setAddTask(!addTask)}>+ {t("Add a task")}</button></h3>
         {addTask && (

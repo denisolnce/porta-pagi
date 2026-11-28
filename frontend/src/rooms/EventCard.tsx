@@ -5,7 +5,7 @@ import { localeOf, useT } from "../i18n";
 import { Crest, When, answersFor, canEdit, isOver, parse } from "./shared";
 import { Thread } from "./Thread";
 import { DatePicker } from "../DatePicker";
-import { Share, madeOf } from "../links";
+import { Linkify, Share, madeOf } from "../links";
 
 // `alarm` is gone (2026-09-06) but old rows still render.
 export const ICON: Record<string, string> = { event: "🔔", work: "🤝", birthday: "🎂", alarm: "🚨" };
@@ -116,7 +116,7 @@ export function EventCard({ ev, me, reload, linkToTavern, landed }: { ev: any; m
             <span className="when"><When iso={ev.starts_at} />{ev.ends_at ? <> → <When iso={ev.ends_at} /></> : null}</span>
           </div>
           {birthday && <div className="small">{t("Born")} {born()}</div>}
-          {(ev.place || ev.notes) && <div className="body small">{ev.place && <span className="tag place">📍 {ev.place}</span>}{ev.place && ev.notes ? " " : ""}{ev.notes}</div>}
+          {(ev.place || ev.notes) && <div className="body small">{ev.place && <span className="tag place">📍 {ev.place}</span>}{ev.place && ev.notes ? " " : ""}{ev.notes && <Linkify text={ev.notes} />}</div>}
           {ev.edited_by_name && <div className="small muted">✎ {t("last edited by")} {ev.edited_by_name}</div>}
           {anyStale && <div className="small stale-note">⧗ {t("The time moved. Struck answers were given for the old one.")}</div>}
         </>
