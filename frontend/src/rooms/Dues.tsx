@@ -150,6 +150,7 @@ export function Dues({ me, houses }: { me: Me; houses: House[] }) {
               {d.paid} / {d.owed} {t("houses paid")}
               {d.expected_cents != null && <> · {money(d.collected_cents!, d.currency)} / {money(d.expected_cents, d.currency)}</>}
             </div>
+            {/* No Linkify: an address here would be a payment link (CLAUDE.md § The dues ledger). */}
             {d.notes && <div className="body small">{d.notes}</div>}
             {/* A settled due folds its houses away; opening it is on purpose. */}
             {settled ? <details><summary className="small">{t("Houses")}</summary>{list}</details> : list}

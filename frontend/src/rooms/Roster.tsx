@@ -3,6 +3,7 @@ import { api, type House, type Me } from "../api";
 import { localeOf, useT } from "../i18n";
 import { DatePicker } from "../DatePicker";
 import { Crest, Empty, When, parse } from "./shared";
+import { Linkify } from "../links";
 
 // Duty roster, behind the `roster` switch: the village's recurring chores and
 // the turns houses took. One of the two places the portal counts, and only
@@ -132,7 +133,7 @@ function DutyCard({ d, me, today, reload, onErr }: { d: Duty; me: Me; today: str
         <span className="tag">{d.every_days ? `${t("every")} ${d.every_days} ${t("days")}` : t("when needed")}</span>
         {due && <span className="tag taken">{t("due")}</span>}
       </div>
-      {d.notes && <div className="body small">{d.notes}</div>}
+      {d.notes && <div className="body small"><Linkify text={d.notes} /></div>}
       <div className="small">
         {d.last_done ? <>{t("Last done")} <When iso={d.last_done} /> · {lastBy ? who(lastBy) : null}</> : t("Not done yet")}
         {d.next_due && !d.retired_at && <> · {t("next around")} <When iso={d.next_due} /></>}
@@ -143,7 +144,7 @@ function DutyCard({ d, me, today, reload, onErr }: { d: Duty; me: Me; today: str
         const passed = x.on_date < today;
         return (
           <div key={x.id} className="turn small">
-            🙋 {who(x)} · <When iso={x.on_date} />{x.note && <> · <em>{x.note}</em></>}
+            🙋 {who(x)} · <When iso={x.on_date} />{x.note && <> · <em><Linkify text={x.note} /></em></>}
             {passed && <span className="muted"> · {t("did it happen?")}</span>}
             {mine && (
               <span className="actions">
@@ -181,7 +182,7 @@ function DutyCard({ d, me, today, reload, onErr }: { d: Duty; me: Me; today: str
           <summary>{t("Log")} ({log.length})</summary>
           {log.map((x) => (
             <div key={x.id} className="turn">
-              ✓ <When iso={x.on_date} /> · {who(x)}{x.note && <> · <em>{x.note}</em></>}
+              ✓ <When iso={x.on_date} /> · {who(x)}{x.note && <> · <em><Linkify text={x.note} /></em></>}
               {x.house_id === me.id && <button className="ghost" title={t("Take this turn back")} onClick={() => confirm(t("Take this turn back?")) && call(api(`/roster/turns/${x.id}`, { method: "DELETE" }))}>🗑</button>}
             </div>
           ))}

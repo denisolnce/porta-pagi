@@ -138,8 +138,8 @@ export function Share({ kind, id, made, day }: { kind: string; id: number; made:
   return <button className="ghost" onClick={share}>🔗 {copied ? t("Link copied") : t("Share")}</button>;
 }
 
-// Linkify: a post, a comment, an ask, and a task's, a project's or an
-// event's notes are plain text, and no page makes a link out of
+// Linkify: a post, a comment, an ask, and every room's notes but a due's (a
+// link there is a payment link, refused) are plain text, and no page makes a link out of
 // text by itself. Only http and https runs become links. A link into this
 // portal opens inside the app, in this tab; any other opens beside it, and
 // noreferrer keeps the portal's address out of the request.
@@ -153,8 +153,8 @@ export function Linkify({ text }: { text: string }) {
     const url = m[0].replace(/[.,;:!?)\]'’]+$/, "");
     const at = m.index!;
     if (at > last) out.push(text.slice(last, at));
-    if (url.startsWith(here + "#/")) out.push(<Link key={at} to={url.slice(here.length + 1)}>{url}</Link>);
-    else out.push(<a key={at} href={url} target="_blank" rel="noreferrer noopener">{url}</a>);
+    if (url.startsWith(here + "#/")) out.push(<Link key={at} to={url.slice(here.length + 1)} className="linkified">{url}</Link>);
+    else out.push(<a key={at} href={url} target="_blank" rel="noreferrer noopener" className="linkified">{url}</a>);
     last = at + url.length;
   }
   if (last < text.length) out.push(text.slice(last));

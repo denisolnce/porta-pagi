@@ -304,6 +304,9 @@ details.parchment[open] > summary { border-bottom: 2px solid var(--parch3); padd
 [data-entry].landed { box-shadow: 0 0 0 3px var(--brass); }
 .link-note { font-style: italic; }
 .card .body a { overflow-wrap: anywhere; }
+/* Every address Linkify draws, in any room's notes or text: a long share
+   token has no slash or dash to break at, and would pan the page. */
+.linkified { overflow-wrap: anywhere; }
 /* Wraps because the row carries a name, its parcels and up to three steward
    buttons: on a phone that is wider than the panel, and the last button was
    landing outside the parchment. */

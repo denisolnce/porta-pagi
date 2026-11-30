@@ -5,7 +5,7 @@ import { useT } from "../i18n";
 import { photoURL, uploadPhoto } from "../photo";
 import { Crest, Empty, When, canEdit, useList } from "./shared";
 import { Thread } from "./Thread";
-import { LinkLine, Share, madeOf, useLanding } from "../links";
+import { LinkLine, Linkify, Share, madeOf, useLanding } from "../links";
 
 // Tool shed: what the village lends. A tool has an owner house and, while it is
 // out, a holder. No counting of who borrows most — the reciprocity stays social.
@@ -97,7 +97,7 @@ export function ToolShed({ me, houses }: { me: Me; houses: House[] }) {
           <span className="tag">{catOf(x.category).icon} {t(catOf(x.category).name)}</span>
           {x.held_by ? <span className="tag taken">{x.held_by_crest} {x.held_by_name}</span> : <span className="tag open">{t("in the shed")}</span>}
         </div>
-        {(x.held_since || x.notes) && <div className="small">{x.held_since ? <When iso={x.held_since} /> : null}{x.held_since && x.notes ? " · " : ""}{x.notes}</div>}
+        {(x.held_since || x.notes) && <div className="small">{x.held_since ? <When iso={x.held_since} /> : null}{x.held_since && x.notes ? " · " : ""}{x.notes && <Linkify text={x.notes} />}</div>}
         </>)}
         <div className="actions">
           {!x.held_by && <button className="primary" onClick={() => take(x.id, true)}>🤲 {t("I take it")}</button>}

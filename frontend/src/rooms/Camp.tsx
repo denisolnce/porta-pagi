@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api, type Me } from "../api";
 import { useT } from "../i18n";
 import { Crest, Empty, When, useList } from "./shared";
+import { Linkify } from "../links";
 
 // Campground: a camper's stay in three states. A house notices an arrival
 // (optional note), a house says it has the money, then hands it over. Handed
@@ -38,7 +39,7 @@ export function Camp({ me }: { me: Me }) {
           </span>
           <When iso={x.taken_on} />
         </div>
-        {x.notes && <div className="body small">{x.notes}</div>}
+        {x.notes && <div className="body small"><Linkify text={x.notes} /></div>}
         {claimFor === x.id && (
           <div style={{ display: "flex", gap: ".4rem", margin: ".3rem 0" }}>
             <input value={claimNote} onChange={(e) => setClaimNote(e.target.value)} maxLength={300} placeholder={x.notes ? t("note already there") : t("a note, optional")} disabled={!!x.notes} autoFocus={!x.notes} />

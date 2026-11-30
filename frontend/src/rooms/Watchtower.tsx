@@ -4,6 +4,7 @@ import { useT } from "../i18n";
 import { Crest, Empty, When, canEdit, useList } from "./shared";
 import { Thread } from "./Thread";
 import { DatePicker } from "../DatePicker";
+import { Linkify } from "../links";
 
 export function Watchtower({ me }: { me: Me }) {
   const { t } = useT();
@@ -48,7 +49,7 @@ export function Watchtower({ me }: { me: Me }) {
               </form>
             ) : (<>
             <div className="head"><Crest crest={a.house_crest} color={a.house_color} /><span className="who">{a.house_name}</span>{now && <span className="tag alarm">{t("away now")}</span>}<span className="when"><When iso={a.from_date} /> → <When iso={a.to_date} /></span></div>
-            {a.notes && <div className="body">{a.notes}</div>}
+            {a.notes && <div className="body"><Linkify text={a.notes} /></div>}
             </>)}
             {a.watcher ? <div className="small">👁 {t("Watched by")}: <strong>{a.watcher_name}</strong></div> : null}
             <div className="actions">

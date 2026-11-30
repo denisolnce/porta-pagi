@@ -192,7 +192,7 @@ export function Market({ me, houses }: { me: Me; houses: House[] }) {
             </form>
           ) : (<>
           <div className="head"><Crest crest={r.house_crest} color={r.house_color} /><span className="who">{r.house_name}</span> <span aria-hidden="true">{runOf(r.kind).icon}</span> {t(runOf(r.kind).verb)} <strong>{r.destination}</strong><span className="when">{t(runOf(r.kind).when)} <When iso={r.cutoff_at} /></span></div>
-          {r.notes && <div className="body small">{r.notes}</div>}
+          {r.notes && <div className="body small"><Linkify text={r.notes} /></div>}
           </>)}
           <div className="small">{needs.items.filter((n) => n.run_id === r.id && n.state !== "done").map((n) => <div key={n.id}>• {n.house_name}: {n.text}</div>)}</div>
           <div className="actions">

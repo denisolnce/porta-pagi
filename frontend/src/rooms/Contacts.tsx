@@ -3,6 +3,7 @@ import { api, type Me } from "../api";
 import { localeOf, useT } from "../i18n";
 import { Empty, canEdit, parse, useList } from "./shared";
 import { Thread } from "./Thread";
+import { Linkify } from "../links";
 
 // Contacts: the village's phone book — the well-driller, the vet, the man with
 // the plough. The chat has every one of these numbers, once, somewhere above.
@@ -82,7 +83,7 @@ export function Contacts({ me }: { me: Me }) {
           {/* A number on a phone is there to be pressed. */}
           {c.phone && <a className="btn primary tel" href={"tel:" + c.phone.replace(/[^+0-9]/g, "")}>☎ {c.phone}</a>}
         </div>
-        {c.notes && <div className="body small">{c.notes}</div>}
+        {c.notes && <div className="body small"><Linkify text={c.notes} /></div>}
         {/* One faint line: when the number was written down, or when it
             was last corrected and by whom. Who wrote a number down is not
             worth a name — a number is the village's, not a house's. Who

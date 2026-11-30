@@ -606,7 +606,9 @@ picker fixed"), no backticks: the Telegram deploy ping prints it.
   house across dues, no balance a house owes**: the query is one `GROUP BY`
   away, so the rule lives here. **The portal records, it never moves
   money**: no payment link, no account-number field; how to pay is the
-  notes, in the village's words. **Nothing pushes** — money should not buzz
+  notes, in the village's words. **A due's notes draw no link**, though every
+  other room's notes do (`Linkify`, owner's yes 2026-11-30): an address
+  there would be a payment link. **Nothing pushes** — money should not buzz
   phones. A house that is deleted leaves all its rows without a name, paid and
   unpaid (`026_dues.sql`): deleting a house never forgives a debt, and an
   edit of the due's houses does not either, so the collected
